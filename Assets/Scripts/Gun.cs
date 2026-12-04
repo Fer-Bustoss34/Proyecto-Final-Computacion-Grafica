@@ -41,7 +41,8 @@ public class Gun : MonoBehaviour
 
         if (rb != null)
         {
+            rb.gravityScale = 0f;
             rb.linearVelocity = firePoint.right * bulletSpeed;
         }
-}
+    }
 }

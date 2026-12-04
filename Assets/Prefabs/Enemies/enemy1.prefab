@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8219684975407231681}
   - component: {fileID: 4507800213166526851}
   - component: {fileID: 8878468691395381473}
+  - component: {fileID: 2841036976438619883}
   m_Layer: 7
   m_Name: enemy1
   m_TagString: Enemy
@@ -200,6 +201,19 @@ MonoBehaviour:
   stopDistance: 0.5
   hurtDuration: 0.4
   hasHurtAnimation: 0
+--- !u!114 &2841036976438619883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2269386294948226931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce0d2272c3ed1b7438bc0555b2870531, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHits: 5
 --- !u!1 &8520191984335174962
 GameObject:
   m_ObjectHideFlags: 0
