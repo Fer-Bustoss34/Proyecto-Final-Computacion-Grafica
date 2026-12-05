@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
         _horizontal = Input.GetAxisRaw("Horizontal");
         _anim.SetFloat("movement", Mathf.Abs(_horizontal));
 
-        // El volteo del personaje ahora lo controla el script Gun (según el mouse)
+        // El volteo del personaje lo controla el script Gun (según el mouse)
 
         if (Input.GetKeyDown(KeyCode.Space) && _canJump)
         {
@@ -102,7 +102,23 @@ public class PlayerController : MonoBehaviour
         _lives = maxLives;
         if (LivesUI.Instance != null) LivesUI.Instance.SetLives(_lives);
 
-        OnPlayerRespawn?.Invoke();   // avisa a los enemigos
+        // 1. Reactiva TODOS los enemigos, incluso los que murieron
+        EnemyHealth[] enemies = FindObjectsByType<EnemyHealth>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (EnemyHealth enemy in enemies)
+        {
+            enemy.ResetEnemy();
+        }
+
+        // 2. Avisa a cada enemigo para que vuelva a su posición inicial.
+        //    Se hace uno por uno para que un error en uno no bloquee a los demás.
+        if (OnPlayerRespawn != null)
+        {
+            foreach (Action reset in OnPlayerRespawn.GetInvocationList())
+            {
+                try { reset(); }
+                catch (Exception e) { Debug.LogException(e); }
+            }
+        }
     }
 
     private IEnumerator HurtRoutine()
