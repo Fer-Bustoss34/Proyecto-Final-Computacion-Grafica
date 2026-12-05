@@ -5,7 +5,7 @@ public class Enemy_1_Movement : MonoBehaviour
 {
     [SerializeField] private float speed = 3f;
     [SerializeField] private float detectionRange = 6f;
-    [SerializeField] private float stopDistance = 0.5f;
+    [SerializeField] private float attackRange = 1f;   // distancia a la que empieza a atacar
     [SerializeField] private float hurtDuration = 0.4f;
     [SerializeField] private bool hasHurtAnimation = false;
 
@@ -16,6 +16,7 @@ public class Enemy_1_Movement : MonoBehaviour
     private Vector3 _startPos;
     private float _direction = 0f;
     private bool _isHurt = false;
+    private bool _inAttack = false;
 
     private void Awake()
     {
@@ -36,6 +37,8 @@ public class Enemy_1_Movement : MonoBehaviour
         transform.position = _startPos;
         _rb.linearVelocity = Vector2.zero;
         _direction = 0f;
+        _inAttack = false;
+        _anim.SetBool("inAttack", false);
     }
 
     void Update()
@@ -43,17 +46,29 @@ public class Enemy_1_Movement : MonoBehaviour
         if (_player == null) return;
 
         float distance = Vector2.Distance(transform.position, _player.position);
+        float towardsPlayer = _player.position.x > transform.position.x ? 1f : -1f;
 
-        if (distance <= detectionRange && distance > stopDistance)
+        if (distance <= attackRange)
         {
-            _direction = _player.position.x > transform.position.x ? 1f : -1f;
+            // Pegado al jugador: se detiene, lo mira y ataca
+            _inAttack = true;
+            _direction = 0f;
+            _sr.flipX = towardsPlayer < 0;
+        }
+        else if (distance <= detectionRange)
+        {
+            // Lo ve pero está lejos: lo persigue
+            _inAttack = false;
+            _direction = towardsPlayer;
             _sr.flipX = _direction < 0;
         }
         else
         {
+            _inAttack = false;
             _direction = 0f;
         }
 
+        _anim.SetBool("inAttack", _inAttack);
         _anim.SetFloat("movement", Mathf.Abs(_direction));
     }
 
@@ -81,5 +96,8 @@ public class Enemy_1_Movement : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }

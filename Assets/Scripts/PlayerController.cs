@@ -41,8 +41,7 @@ public class PlayerController : MonoBehaviour
         _horizontal = Input.GetAxisRaw("Horizontal");
         _anim.SetFloat("movement", Mathf.Abs(_horizontal));
 
-        if (_horizontal > 0) _sr.flipX = false;
-        else if (_horizontal < 0) _sr.flipX = true;
+        // El volteo del personaje ahora lo controla el script Gun (según el mouse)
 
         if (Input.GetKeyDown(KeyCode.Space) && _canJump)
         {
