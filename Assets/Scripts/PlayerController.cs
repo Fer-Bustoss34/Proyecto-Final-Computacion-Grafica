@@ -101,6 +101,7 @@ public class PlayerController : MonoBehaviour
         _rb.linearVelocity = Vector2.zero;
         _lives = maxLives;
         if (LivesUI.Instance != null) LivesUI.Instance.SetLives(_lives);
+        if (ScoreManager.Instance != null) ScoreManager.Instance.ResetToLevelStart();
 
         // 1. Reactiva TODOS los enemigos, incluso los que murieron
         EnemyHealth[] enemies = FindObjectsByType<EnemyHealth>(FindObjectsInactive.Include, FindObjectsSortMode.None);

@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "proyecto_compugrafica.slnx"
+    "dotnet.defaultSolution": "Proyecto-Final-Computacion-Grafica.slnx"
 }
