@@ -18,6 +18,15 @@ EditorBuildSettings:
     path: Assets/Scenes/Level2.unity
     guid: 431ca2ed1815bb34fbc2e87ee9c17499
   - enabled: 1
+    path: Assets/Scenes/Level3.unity
+    guid: bda1ab890d2913a4b86e54d295af3d10
+  - enabled: 1
+    path: Assets/Scenes/JEFE FINAL.unity
+    guid: 8483b2cb1081bf24c811987651e59f01
+  - enabled: 1
+    path: Assets/Scenes/CREDITOS.unity
+    guid: 43f450679518dcd4a8f5661c2db6bf30
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
