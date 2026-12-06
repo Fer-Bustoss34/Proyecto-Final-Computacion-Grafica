@@ -11,13 +11,14 @@ public class Hammer_Movement : MonoBehaviour
     [SerializeField] private bool stepByFrame = true;  // salta de cuadro en cuadro, como el sprite
 
     [Header("Movimiento")]
-    [SerializeField] private float moveDistance = 0.6f; // recorrido de la hitbox
+    [SerializeField] private float moveDistance = 0.6f; // recorrido de la hitbox (en unidades del mundo)
 
     [Header("Daño")]
     [SerializeField] private bool damagesPlayer = true;
 
     private Animator _anim;
     private Rigidbody2D _rb;
+    private Transform _hammer;   // objeto padre: su orientación define hacia dónde golpea
     private Vector2 _topPos;
 
     private void Awake()
@@ -25,12 +26,19 @@ public class Hammer_Movement : MonoBehaviour
         _rb = GetComponent<Rigidbody2D>();
         _rb.bodyType = RigidbodyType2D.Kinematic;
 
-        // Lee el tiempo del Animator del objeto padre (el del sprite)
         _anim = GetComponentInParent<Animator>();
         if (_anim == null)
             Debug.LogWarning("Hammer_Movement: no se encontró un Animator en el objeto padre.");
 
+        _hammer = transform.parent != null ? transform.parent : transform;
         _topPos = _rb.position;
+    }
+
+    // Dirección del golpe: el "abajo" del martillo, ya rotado
+    private Vector2 StrikeDirection()
+    {
+        Transform reference = _hammer != null ? _hammer : transform;
+        return -reference.up;
     }
 
     private void FixedUpdate()
@@ -60,7 +68,7 @@ public class Hammer_Movement : MonoBehaviour
         else
             amount = 0f;
 
-        _rb.MovePosition(_topPos + Vector2.down * (moveDistance * amount));
+        _rb.MovePosition(_topPos + StrikeDirection() * (moveDistance * amount));
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -76,9 +84,13 @@ public class Hammer_Movement : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        // Muestra el recorrido en la Scene, ya con la rotación aplicada
+        Transform reference = transform.parent != null ? transform.parent : transform;
         Vector3 start = Application.isPlaying ? (Vector3)_topPos : transform.position;
+        Vector3 dir = -reference.up;
+
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(start, start + Vector3.down * moveDistance);
-        Gizmos.DrawWireSphere(start + Vector3.down * moveDistance, 0.2f);
+        Gizmos.DrawLine(start, start + dir * moveDistance);
+        Gizmos.DrawWireSphere(start + dir * moveDistance, 0.2f);
     }
 }

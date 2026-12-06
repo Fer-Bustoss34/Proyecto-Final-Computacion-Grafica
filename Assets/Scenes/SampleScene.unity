@@ -7131,6 +7131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4605152687784442557, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.7454
@@ -7174,6 +7178,14 @@ PrefabInstance:
     - target: {fileID: 7165973161527775403, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_Name
       value: Hammer_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7165973161527775403, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7165973161527775403, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
+      propertyPath: m_TagString
+      value: Platform
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
