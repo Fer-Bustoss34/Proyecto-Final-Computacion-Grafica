@@ -15,4 +15,10 @@ public class Manejo_menu : MonoBehaviour
         Debug.Log("Saliendo del juego...");
         Application.Quit();
     }
+
+    public void VolverAlMenu()
+{
+    ScoreManager.ResetAll();
+    SceneManager.LoadScene("Menu_principal");
+}
 }
