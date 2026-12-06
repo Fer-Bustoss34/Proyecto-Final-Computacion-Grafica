@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 2642170772886576453}
   - component: {fileID: 2172130500383282532}
   - component: {fileID: 6715210543450152731}
+  - component: {fileID: 7971508861406814428}
   m_Layer: 7
   m_Name: BOSS
   m_TagString: Enemy
@@ -298,3 +299,25 @@ MonoBehaviour:
   bulletScale: 2
   shootRange: 12
   spriteFacesRight: 1
+--- !u!95 &7971508861406814428
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823854043126265676}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 46caae0d9c7e1a74d8c2bc2ce24bfc1a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
