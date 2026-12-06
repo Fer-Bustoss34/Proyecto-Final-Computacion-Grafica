@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 6793923629006962690}
   - component: {fileID: 911934402150552438}
   - component: {fileID: 5375160695841859245}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hammer_0
-  m_TagString: Untagged
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
