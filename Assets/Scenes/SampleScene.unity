@@ -7137,11 +7137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.7454
+      value: -4.58
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.4989
+      value: -2.49
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7149,19 +7149,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.6962361
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.71781296
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7173,7 +7173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6793923629006962690, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -91.748
       objectReference: {fileID: 0}
     - target: {fileID: 7165973161527775403, guid: 922f75e04f3fc4142bb20e1bc5014f01, type: 3}
       propertyPath: m_Name
