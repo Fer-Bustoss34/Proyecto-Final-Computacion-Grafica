@@ -8,9 +8,9 @@ public class Enemy_3_Movement : MonoBehaviour
     [SerializeField] private float stopDistance = 0.5f;
 
     [Header("Saltos")]
-    [SerializeField] private float jumpForce = 6f;       // altura de cada salto
-    [SerializeField] private float jumpInterval = 1.2f;  // segundos entre saltos
-    [SerializeField] private float jumpIntervalRandom = 0.4f; // variación aleatoria para que sea impredecible
+    [SerializeField] private float jumpForce = 6f;     
+    [SerializeField] private float jumpInterval = 1.2f;  
+    [SerializeField] private float jumpIntervalRandom = 0.4f; 
 
     [Header("Daño")]
     [SerializeField] private float hurtDuration = 0.4f;
@@ -59,7 +59,7 @@ public class Enemy_3_Movement : MonoBehaviour
             _direction = _player.position.x > transform.position.x ? 1f : -1f;
             _sr.flipX = _direction < 0;
 
-            // Salta cada cierto tiempo, solo si está en el suelo
+
             if (_isGrounded && Time.time >= _nextJumpTime)
             {
                 Jump();

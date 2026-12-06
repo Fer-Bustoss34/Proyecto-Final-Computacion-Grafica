@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private int maxHits = 5;
-    [SerializeField] private int points = 100;   // NUEVO: puntos que da al morir
+    [SerializeField] private int points = 100;   
     private int _hits = 0;
 
     public void Hit()
@@ -16,7 +16,7 @@ public class EnemyHealth : MonoBehaviour
 
         if (_hits >= maxHits)
         {
-            // NUEVO: sumar puntos
+
             if (ScoreManager.Instance != null)
                 ScoreManager.Instance.AddPoints(points);
 

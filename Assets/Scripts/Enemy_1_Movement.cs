@@ -5,7 +5,7 @@ public class Enemy_1_Movement : MonoBehaviour
 {
     [SerializeField] private float speed = 3f;
     [SerializeField] private float detectionRange = 6f;
-    [SerializeField] private float attackRange = 1f;   // distancia a la que empieza a atacar
+    [SerializeField] private float attackRange = 1f;   
     [SerializeField] private float hurtDuration = 0.4f;
     [SerializeField] private bool hasHurtAnimation = false;
 
@@ -50,14 +50,12 @@ public class Enemy_1_Movement : MonoBehaviour
 
         if (distance <= attackRange)
         {
-            // Pegado al jugador: se detiene, lo mira y ataca
             _inAttack = true;
             _direction = 0f;
             _sr.flipX = towardsPlayer < 0;
         }
         else if (distance <= detectionRange)
         {
-            // Lo ve pero está lejos: lo persigue
             _inAttack = false;
             _direction = towardsPlayer;
             _sr.flipX = _direction < 0;
